@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>情侣今日菜单</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff5f5;--card-bg:rgba(255,255,255,0.95);--card-border:rgba(255,220,220,0.7);--primary:#b85450;--primary-dark:#9b3d3a;--text:#4a2c2a;--text-light:#a07c7a;--success:#52c41a;--radius:20px;--font:-apple-system,PingFang SC,Microsoft YaHei,sans-serif}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
+.page{display:none;max-width:500px;margin:0 auto}.page.active{display:block}
+.activate-box{text-align:center;padding-top:60px}
+.logo{font-size:80px;margin-bottom:12px}
+.title{font-size:32px;font-weight:700;color:var(--primary);margin-bottom:6px}
+.sub{font-size:14px;color:var(--text-light);margin-bottom:40px}
+.code-input{width:100%;padding:16px 20px;border:2px solid var(--card-border);border-radius:14px;font-size:18px;text-align:center;letter-spacing:2px;outline:none;margin-bottom:16px;font-family:monospace}
+.code-input:focus{border-color:var(--primary)}
+.code-label{font-size:14px;font-weight:600;margin-bottom:6px;text-align:left;color:var(--text)}
+.code-card{background:var(--card-bg);border-radius:var(--radius);padding:20px;border:1px solid var(--card-border);margin-bottom:16px}
+.code-card.done{border-color:var(--success);background:#f6ffed}
+.code-status{font-size:13px;margin-top:8px;text-align:center}
+.btn{width:100%;padding:15px 0;border:none;border-radius:40px;font-size:17px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+.btn-primary:disabled{opacity:0.5}
+.btn-primary:hover:not(:disabled){opacity:0.9}
+.tip-text{font-size:12px;color:#bbb;margin-top:20px;text-align:center}
+.menu-header{text-align:center;margin-bottom:20px}
+.menu-date{font-size:14px;color:var(--text-light);margin-top:4px}
+.order-form{display:flex;gap:10px;margin-bottom:20px}
+.order-form input{flex:1;padding:14px 18px;border:2px solid var(--card-border);border-radius:14px;font-size:16px;outline:none}
+.order-form input:focus{border-color:var(--primary)}
+.order-form button{padding:14px 24px;border:none;background:var(--primary);color:#fff;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.orders-list{display:flex;flex-direction:column;gap:10px}
+.order-card{background:var(--card-bg);border-radius:14px;padding:14px 16px;border:1px solid var(--card-border);display:flex;align-items:center;gap:12px;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.order-icon{font-size:28px;width:40px;text-align:center}
+.order-info{flex:1;min-width:0}
+.order-name{font-weight:600;font-size:16px}
+.order-by{font-size:12px;color:var(--text-light);margin-top:2px}
+.order-time{font-size:11px;color:#ccc;margin-top:2px}
+.order-del{background:none;border:none;font-size:18px;color:var(--text-light);cursor:pointer;padding:6px;border-radius:8px}
+.order-del:hover{color:#e74c3c;background:rgba(231,76,60,0.08)}
+.empty-orders{text-align:center;padding:60px 20px;color:var(--text-light)}
+.empty-orders .icon{font-size:60px;margin-bottom:12px;opacity:0.5}
+.clear-btn{width:100%;padding:12px 0;border:1px solid var(--card-border);border-radius:30px;background:var(--card-bg);font-size:14px;color:var(--text-light);cursor:pointer;margin-top:20px}
+.refresh-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.refresh-dot.on{background:var(--success);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.refresh-dot.off{background:#ccc}
+.sync-status{font-size:12px;color:var(--text-light);text-align:center;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:4px}
+.users-badge{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.user-badge{padding:4px 16px;border-radius:20px;font-size:13px;font-weight:600;background:var(--card-bg);border:1px solid var(--card-border)}
+</style>
+</head>
+<body>
+<div id="activatePage" class="page active">
+  <div class="activate-box">
+    <div class="logo">🍲</div>
+    <div class="title">情侣今日菜单</div>
+    <div class="sub">💕 一起决定今天吃什么</div>
+    <div class="code-card">
+      <div class="code-label">🔑 激活码</div>
+      <input class="code-input" id="codeInput" placeholder="输入激活码" maxlength="23" autocomplete="off">
+      <input class="code-input" id="nickInput" placeholder="你的昵称（选填，用来区分谁点的菜）" style="font-size:15px;letter-spacing:0;text-align:left" maxlength="10">
+      <div class="code-status" id="activateStatus"></div>
+    </div>
+    <button class="btn btn-primary" id="activateBtn" disabled>🔐 激活</button>
+    <div class="tip-text">💡 一个激活码可供两人使用，各自在自己的手机上激活即可</div>
+  </div>
+</div>
+<div id="menuPage" class="page">
+  <div class="menu-header">
+    <div style="font-size:30px;font-weight:700;color:var(--primary)">🍲 今日菜单</div>
+    <div class="menu-date" id="dateDisplay"></div>
+  </div>
+  <div class="users-badge">
+    <span class="user-badge" id="myBadge">👤 我</span>
+  </div>
+  <div class="order-form">
+    <input id="dishInput" placeholder="输入今天想吃的菜..." maxlength="50" autocomplete="off">
+    <button id="addBtn">➕ 点菜</button>
+  </div>
+  <div class="sync-status">
+    <span class="refresh-dot" id="syncDot"></span>
+    <span id="syncText">连接中...</span>
+  </div>
+  <div id="ordersContainer" class="orders-list">
+    <div class="empty-orders"><div class="icon">🍳</div><div>今天还没点菜哦</div></div>
+  </div>
+  <button class="clear-btn" id="clearTodayBtn">🗑 清空今天的菜单</button>
+</div>
+<script>
+const API_BASE = window.location.origin
+function getDeviceId(){let id=localStorage.getItem("cd_d");if(!id){id="d"+Math.random().toString(36).substr(2,16)+Date.now();localStorage.setItem("cd_d",id)}return id}
+const DEVICE_ID=getDeviceId()
+let state={roomId:"",myNick:"",orders:[],timer:null}
+function loadState(){state.roomId=localStorage.getItem("cd_r")||"";state.myNick=localStorage.getItem("cd_n")||""}
+function saveRoom(r){state.roomId=r;localStorage.setItem("cd_r",r)}
+function saveNick(n){state.myNick=n||"我";localStorage.setItem("cd_n",state.myNick)}
+function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(n+"Page").classList.add("active")}
+loadState()
+if(state.roomId){startMenu()}else{showPage("activate")}
+// Activation
+const codeInput=document.getElementById("codeInput"),nickInput=document.getElementById("nickInput"),actBtn=document.getElementById("activateBtn"),actStatus=document.getElementById("activateStatus")
+codeInput.addEventListener("input",()=>{actBtn.disabled=codeInput.value.trim().length<10})
+actBtn.addEventListener("click",async()=>{
+  const code=codeInput.value.trim().toUpperCase(),nick=nickInput.value.trim()||"我"
+  actBtn.disabled=true;actBtn.textContent="激活中...";actStatus.textContent=""
+  try{
+    const r=await fetch(API_BASE+"/api/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,deviceId:DEVICE_ID})})
+    const d=await r.json()
+    if(d.success){
+      actStatus.style.color="var(--success)";actStatus.textContent=d.message
+      saveRoom(d.room_id);saveNick(nick)
+      startMenu()
+    }else{
+      actStatus.style.color="#e74c3c";actStatus.textContent=d.error||"激活失败"
+      actBtn.disabled=false;actBtn.textContent="🔐 激活"
+    }
+  }catch(e){
+    actStatus.style.color="#e74c3c";actStatus.textContent="网络错误，请重试"
+    actBtn.disabled=false;actBtn.textContent="🔐 激活"
+  }
+})
+// Menu
+function startMenu(){
+  showPage("menu")
+  document.getElementById("myBadge").textContent="👤 "+state.myNick
+  const n=new Date();document.getElementById("dateDisplay").textContent="📅 "+n.getFullYear()+"年"+(n.getMonth()+1)+"月"+n.getDate()+"日"
+  fetchOrders();startPolling()
+}
+function startPolling(){if(state.timer)clearInterval(state.timer);state.timer=setInterval(fetchOrders,5000);document.getElementById("syncDot").className="refresh-dot on";document.getElementById("syncText").textContent="实时同步中"}
+async function fetchOrders(){
+  if(!state.roomId)return
+  try{
+    const r=await fetch(API_BASE+"/api/orders?room_id="+state.roomId,{headers:{"x-device-id":DEVICE_ID}})
+    if(!r.ok)throw Error();const o=await r.json();state.orders=o||[];renderOrders()
+    document.getElementById("syncDot").className="refresh-dot on"
+  }catch(e){document.getElementById("syncDot").className="refresh-dot off"}
+}
+const EMOJIS=["🍗","🍜","🍝","🍣","🍲","🥘","🥟","🍎","🍊","🍓","🥗","🍛"]
+function renderOrders(){
+  const c=document.getElementById("ordersContainer")
+  if(state.orders.length===0){c.innerHTML='<div class="empty-orders"><div class="icon">🍳</div><div>今天还没点菜哦</div></div>';return}
+  c.innerHTML=state.orders.map(o=>{
+    const mine=o.device_id===DEVICE_ID,w=o.nick_name||"我"
+    const t=new Date(o.created_at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})
+    const em=EMOJIS[o.id%EMOJIS.length]||"🍽"
+    return '<div class="order-card"><div class="order-icon">'+em+'</div><div class="order-info"><div class="order-name">'+esc(o.dish_name)+'</div><div class="order-by">👤 '+esc(w)+'</div><div class="order-time">'+t+'</div></div>'+(mine?'<button class="order-del" onclick="del('+o.id+')">🗑</button>':'')+'</div>'
+  }).join("")
+}
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML}
+document.getElementById("addBtn").addEventListener("click",add)
+document.getElementById("dishInput").addEventListener("keydown",function(e){if(e.key==="Enter")add()})
+async function add(){
+  const inp=document.getElementById("dishInput"),n=inp.value.trim();if(!n)return
+  inp.disabled=true
+  try{
+    const r=await fetch(API_BASE+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json","x-room-id":state.roomId,"x-device-id":DEVICE_ID},body:JSON.stringify({dish_name:n,nick_name:state.myNick})})
+    if(!r.ok)throw Error();inp.value="";await fetchOrders()
+  }catch(e){alert("发送失败，请重试")}
+  inp.disabled=false;inp.focus()
+}
+async function del(id){
+  try{await fetch(API_BASE+"/api/orders?id="+id+"&device_id="+DEVICE_ID,{method:"DELETE",headers:{"x-device-id":DEVICE_ID}});await fetchOrders()}
+  catch(e){alert("删除失败")}
+}
+document.getElementById("clearTodayBtn").addEventListener("click",async()=>{
+  if(!confirm("确定要清空今天所有菜品吗？"))return
+  const mine=state.orders.filter(o=>o.device_id===DEVICE_ID)
+  for(const o of mine){await del(o.id)}
+  await fetchOrders()
+})
+</script>
+</body>
+</html>

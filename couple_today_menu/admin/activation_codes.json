@@ -1,0 +1,92 @@
+[
+  {
+    "code": "DE69-33F5-38FF-1725",
+    "pair_id": "226b34b0e5cc",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509367"
+  },
+  {
+    "code": "01AE-E056-07AB-91AE",
+    "pair_id": "226b34b0e5cc",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509370"
+  },
+  {
+    "code": "C9ED-4CE3-4146-0B46",
+    "pair_id": "1daba11d314f",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509398"
+  },
+  {
+    "code": "2860-2263-F409-DEE7",
+    "pair_id": "1daba11d314f",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509399"
+  },
+  {
+    "code": "E423-A981-D4E7-BD6E",
+    "pair_id": "29d7d703527d",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509408"
+  },
+  {
+    "code": "F223-EDE2-C8F7-227F",
+    "pair_id": "29d7d703527d",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509409"
+  },
+  {
+    "code": "2607-E5AA-5BA1-27E9",
+    "pair_id": "053a7887fc31",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509417"
+  },
+  {
+    "code": "E2A4-0B17-806A-05A9",
+    "pair_id": "053a7887fc31",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509418"
+  },
+  {
+    "code": "CAF2-41C5-5B76-C0A3",
+    "pair_id": "4985be67c24f",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509425"
+  },
+  {
+    "code": "2536-3263-35EE-676B",
+    "pair_id": "4985be67c24f",
+    "used_count": 0,
+    "max_uses": 1,
+    "active": true,
+    "device_ids": [],
+    "created_at": "2026-06-10T17:33:39.509426"
+  }
+]
